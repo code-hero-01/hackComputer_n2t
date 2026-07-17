@@ -1,4 +1,5 @@
-# hack_compueter
+# Hack Computer
+
 ## Nand2Tetris – Building a Modern Computer from First Principles
 
 This repository contains my implementations for the Nand2Tetris course, where I built a complete computer system from the ground up, starting with elementary logic gates and ending with a compiler and operating system.
@@ -45,7 +46,7 @@ Implemented core OS libraries including:
 - Array
 - Sys
 
-  ## Concepts
+## Concepts Learned
 
 - Computer Architecture
 - Compiler Design
