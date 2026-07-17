@@ -1,0 +1,1204 @@
+// Compiled conwayGame.jack:
+function conwayGame.new 1
+push constant 6
+call Memory.alloc 1
+pop pointer 0
+push constant 8
+pop this 0
+push constant 512
+push this 0
+call Math.divide 2
+pop this 4
+push constant 256
+push this 0
+call Math.divide 2
+pop this 3
+push this 3
+push this 4
+call Math.multiply 2
+pop this 5
+push this 3
+push this 4
+call Math.multiply 2
+call Array.new 1
+pop this 1
+push this 3
+push this 4
+call Math.multiply 2
+call Array.new 1
+pop this 2
+push constant 0
+pop local 0
+label conwayGame_WHILE_LOOP_START_0
+push local 0
+push this 5
+lt
+not
+if-goto conwayGame_WHILE_LOOP_END_1
+push this 1
+push local 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push this 2
+push local 0
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 0
+push constant 1
+add
+pop local 0
+goto conwayGame_WHILE_LOOP_START_0
+label conwayGame_WHILE_LOOP_END_1
+push pointer 0
+return
+function conwayGame.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function conwayGame.draw_cell 0
+push argument 0
+pop pointer 0
+push constant 1
+neg
+call Screen.setColor 1
+pop temp 0
+push argument 1
+push argument 2
+push argument 1
+push this 0
+add
+push constant 1
+sub
+push argument 2
+push this 0
+add
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function conwayGame.draw_cursor 0
+push argument 0
+pop pointer 0
+push constant 1
+neg
+call Screen.setColor 1
+pop temp 0
+push argument 1
+push argument 2
+push argument 1
+push this 0
+add
+push constant 1
+sub
+push argument 2
+push this 0
+add
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push argument 1
+push constant 1
+add
+push argument 2
+push constant 1
+add
+push argument 1
+push this 0
+add
+push constant 3
+sub
+push argument 2
+push this 0
+add
+push constant 3
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function conwayGame.erase 0
+push argument 0
+pop pointer 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push argument 1
+push argument 2
+push argument 1
+push this 0
+add
+push constant 1
+sub
+push argument 2
+push this 0
+add
+push constant 1
+sub
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function conwayGame.display 3
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label conwayGame_WHILE_LOOP_START_2
+push local 0
+push this 5
+lt
+not
+if-goto conwayGame_WHILE_LOOP_END_3
+push local 0
+push this 4
+call Math.divide 2
+pop local 1
+push local 0
+push local 1
+push this 4
+call Math.multiply 2
+sub
+pop local 2
+push this 1
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_4
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_5
+label conwayGame_IF_FALSE_4
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_5
+push local 0
+push constant 1
+add
+pop local 0
+goto conwayGame_WHILE_LOOP_START_2
+label conwayGame_WHILE_LOOP_END_3
+push constant 0
+return
+function conwayGame.initialize 4
+push argument 0
+pop pointer 0
+push constant 16
+pop local 1
+push constant 32
+pop local 2
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cursor 3
+pop temp 0
+label conwayGame_WHILE_LOOP_START_6
+push constant 1
+neg
+not
+if-goto conwayGame_WHILE_LOOP_END_7
+push local 1
+push this 4
+call Math.multiply 2
+push local 2
+add
+pop local 3
+call Keyboard.keyPressed 0
+pop local 0
+push local 0
+push constant 132
+eq
+not
+if-goto conwayGame_IF_FALSE_8
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_9
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_10
+label conwayGame_IF_FALSE_9
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_10
+push local 2
+push this 4
+push constant 1
+sub
+lt
+not
+if-goto conwayGame_IF_FALSE_11
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_11
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cursor 3
+pop temp 0
+label conwayGame_WHILE_LOOP_START_12
+call Keyboard.keyPressed 0
+push constant 132
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_13
+goto conwayGame_WHILE_LOOP_START_12
+label conwayGame_WHILE_LOOP_END_13
+label conwayGame_IF_FALSE_8
+push local 0
+push constant 130
+eq
+not
+if-goto conwayGame_IF_FALSE_14
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_15
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_16
+label conwayGame_IF_FALSE_15
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_16
+push local 2
+push constant 0
+gt
+not
+if-goto conwayGame_IF_FALSE_17
+push local 2
+push constant 1
+sub
+pop local 2
+label conwayGame_IF_FALSE_17
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cursor 3
+pop temp 0
+label conwayGame_WHILE_LOOP_START_18
+call Keyboard.keyPressed 0
+push constant 130
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_19
+goto conwayGame_WHILE_LOOP_START_18
+label conwayGame_WHILE_LOOP_END_19
+label conwayGame_IF_FALSE_14
+push local 0
+push constant 131
+eq
+not
+if-goto conwayGame_IF_FALSE_20
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_21
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_22
+label conwayGame_IF_FALSE_21
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_22
+push local 1
+push constant 0
+gt
+not
+if-goto conwayGame_IF_FALSE_23
+push local 1
+push constant 1
+sub
+pop local 1
+label conwayGame_IF_FALSE_23
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cursor 3
+pop temp 0
+label conwayGame_WHILE_LOOP_START_24
+call Keyboard.keyPressed 0
+push constant 131
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_25
+goto conwayGame_WHILE_LOOP_START_24
+label conwayGame_WHILE_LOOP_END_25
+label conwayGame_IF_FALSE_20
+push local 0
+push constant 133
+eq
+not
+if-goto conwayGame_IF_FALSE_26
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_27
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_28
+label conwayGame_IF_FALSE_27
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_28
+push local 1
+push this 3
+push constant 1
+sub
+lt
+not
+if-goto conwayGame_IF_FALSE_29
+push local 1
+push constant 1
+add
+pop local 1
+label conwayGame_IF_FALSE_29
+label conwayGame_WHILE_LOOP_START_30
+call Keyboard.keyPressed 0
+push constant 133
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_31
+goto conwayGame_WHILE_LOOP_START_30
+label conwayGame_WHILE_LOOP_END_31
+push constant 200
+call Sys.wait 1
+pop temp 0
+label conwayGame_IF_FALSE_26
+push local 0
+push constant 32
+eq
+not
+if-goto conwayGame_IF_FALSE_32
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 0
+eq
+not
+if-goto conwayGame_IF_FALSE_33
+push this 1
+push local 3
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_34
+label conwayGame_IF_FALSE_33
+push this 1
+push local 3
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_34
+label conwayGame_WHILE_LOOP_START_35
+call Keyboard.keyPressed 0
+push constant 32
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_36
+goto conwayGame_WHILE_LOOP_START_35
+label conwayGame_WHILE_LOOP_END_36
+label conwayGame_IF_FALSE_32
+push local 0
+push constant 128
+eq
+not
+if-goto conwayGame_IF_FALSE_37
+label conwayGame_WHILE_LOOP_START_38
+call Keyboard.keyPressed 0
+push constant 128
+eq
+not
+if-goto conwayGame_WHILE_LOOP_END_39
+goto conwayGame_WHILE_LOOP_START_38
+label conwayGame_WHILE_LOOP_END_39
+push constant 0
+return
+label conwayGame_IF_FALSE_37
+goto conwayGame_WHILE_LOOP_START_6
+label conwayGame_WHILE_LOOP_END_7
+push constant 0
+return
+function conwayGame.update 8
+push argument 0
+pop pointer 0
+push constant 0
+pop local 0
+label conwayGame_WHILE_LOOP_START_40
+push local 0
+push this 3
+lt
+not
+if-goto conwayGame_WHILE_LOOP_END_41
+push local 0
+push constant 1
+sub
+push this 4
+call Math.multiply 2
+pop local 4
+push local 0
+push constant 1
+add
+push this 4
+call Math.multiply 2
+pop local 5
+push constant 0
+pop local 1
+label conwayGame_WHILE_LOOP_START_42
+push local 1
+push this 4
+lt
+not
+if-goto conwayGame_WHILE_LOOP_END_43
+push local 0
+push this 4
+call Math.multiply 2
+push local 1
+add
+pop local 3
+push constant 0
+pop local 2
+push constant 0
+not
+if-goto conwayGame_IF_FALSE_44
+push local 1
+push constant 0
+gt
+push this 1
+push local 3
+push constant 1
+sub
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_45
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_45
+push local 0
+push constant 0
+gt
+push local 1
+push constant 0
+gt
+and
+push this 1
+push local 4
+push local 1
+push constant 1
+sub
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_46
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_46
+push local 0
+push constant 0
+gt
+push this 1
+push local 4
+push local 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_47
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_47
+push local 0
+push constant 0
+gt
+push local 1
+push this 4
+push constant 1
+sub
+lt
+and
+push this 1
+push local 4
+push local 1
+push constant 1
+add
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_48
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_48
+push local 1
+push this 4
+push constant 1
+sub
+lt
+push this 1
+push local 3
+push constant 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_49
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_49
+push local 0
+push this 3
+push constant 1
+sub
+lt
+push local 1
+push this 4
+push constant 1
+sub
+lt
+and
+push this 1
+push local 5
+push local 1
+push constant 1
+add
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_50
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_50
+push local 0
+push this 3
+push constant 1
+sub
+lt
+push this 1
+push local 5
+push local 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_51
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_51
+push local 0
+push this 3
+push constant 1
+sub
+lt
+push local 1
+push constant 0
+gt
+and
+push this 1
+push local 5
+push local 1
+push constant 1
+sub
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+and
+not
+if-goto conwayGame_IF_FALSE_52
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_52
+label conwayGame_IF_FALSE_44
+push local 1
+push constant 0
+gt
+not
+if-goto conwayGame_IF_FALSE_53
+push this 1
+push local 3
+push constant 1
+sub
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_54
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_54
+label conwayGame_IF_FALSE_53
+push local 0
+push constant 0
+gt
+push local 1
+push constant 0
+gt
+and
+not
+if-goto conwayGame_IF_FALSE_55
+push this 1
+push local 4
+push local 1
+push constant 1
+sub
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_56
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_56
+label conwayGame_IF_FALSE_55
+push local 0
+push constant 0
+gt
+not
+if-goto conwayGame_IF_FALSE_57
+push this 1
+push local 4
+push local 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_58
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_58
+label conwayGame_IF_FALSE_57
+push local 0
+push constant 0
+gt
+push local 1
+push this 4
+push constant 1
+sub
+lt
+and
+not
+if-goto conwayGame_IF_FALSE_59
+push this 1
+push local 4
+push local 1
+push constant 1
+add
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_60
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_60
+label conwayGame_IF_FALSE_59
+push local 1
+push this 4
+push constant 1
+sub
+lt
+not
+if-goto conwayGame_IF_FALSE_61
+push this 1
+push local 3
+push constant 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_62
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_62
+label conwayGame_IF_FALSE_61
+push local 0
+push this 3
+push constant 1
+sub
+lt
+push local 1
+push this 4
+push constant 1
+sub
+lt
+and
+not
+if-goto conwayGame_IF_FALSE_63
+push this 1
+push local 5
+push local 1
+push constant 1
+add
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_64
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_64
+label conwayGame_IF_FALSE_63
+push local 0
+push this 3
+push constant 1
+sub
+lt
+not
+if-goto conwayGame_IF_FALSE_65
+push this 1
+push local 5
+push local 1
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_66
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_66
+label conwayGame_IF_FALSE_65
+push local 0
+push this 3
+push constant 1
+sub
+lt
+push local 1
+push constant 0
+gt
+and
+not
+if-goto conwayGame_IF_FALSE_67
+push this 1
+push local 5
+push local 1
+push constant 1
+sub
+add
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_68
+push local 2
+push constant 1
+add
+pop local 2
+label conwayGame_IF_FALSE_68
+label conwayGame_IF_FALSE_67
+push this 1
+push local 3
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_69
+push local 2
+push constant 2
+eq
+push local 2
+push constant 3
+eq
+or
+not
+if-goto conwayGame_IF_FALSE_70
+push this 2
+push local 3
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto conwayGame_IF_END_71
+label conwayGame_IF_FALSE_70
+push this 2
+push local 3
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label conwayGame_IF_END_71
+goto conwayGame_IF_END_72
+label conwayGame_IF_FALSE_69
+push local 2
+push constant 3
+eq
+not
+if-goto conwayGame_IF_FALSE_73
+push this 2
+push local 3
+add
+push constant 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto conwayGame_IF_END_74
+label conwayGame_IF_FALSE_73
+push this 2
+push local 3
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label conwayGame_IF_END_74
+label conwayGame_IF_END_72
+push local 1
+push constant 1
+add
+pop local 1
+goto conwayGame_WHILE_LOOP_START_42
+label conwayGame_WHILE_LOOP_END_43
+push local 0
+push constant 1
+add
+pop local 0
+goto conwayGame_WHILE_LOOP_START_40
+label conwayGame_WHILE_LOOP_END_41
+push constant 0
+return
+function conwayGame.run 3
+push argument 0
+pop pointer 0
+push pointer 0
+call conwayGame.initialize 1
+pop temp 0
+label conwayGame_WHILE_LOOP_START_75
+push constant 1
+neg
+not
+if-goto conwayGame_WHILE_LOOP_END_76
+push pointer 0
+call conwayGame.update 1
+pop temp 0
+push constant 0
+pop local 0
+label conwayGame_WHILE_LOOP_START_77
+push local 0
+push this 5
+lt
+not
+if-goto conwayGame_WHILE_LOOP_END_78
+push this 1
+push local 0
+add
+pop pointer 1
+push that 0
+push this 2
+push local 0
+add
+pop pointer 1
+push that 0
+eq
+not
+not
+if-goto conwayGame_IF_FALSE_79
+push local 0
+push this 4
+call Math.divide 2
+pop local 1
+push local 0
+push local 1
+push this 4
+call Math.multiply 2
+sub
+pop local 2
+push this 1
+push local 0
+add
+push this 2
+push local 0
+add
+pop pointer 1
+push that 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push this 1
+push local 0
+add
+pop pointer 1
+push that 0
+push constant 1
+eq
+not
+if-goto conwayGame_IF_FALSE_80
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.draw_cell 3
+pop temp 0
+goto conwayGame_IF_END_81
+label conwayGame_IF_FALSE_80
+push pointer 0
+push local 2
+push this 0
+call Math.multiply 2
+push local 1
+push this 0
+call Math.multiply 2
+call conwayGame.erase 3
+pop temp 0
+label conwayGame_IF_END_81
+label conwayGame_IF_FALSE_79
+push local 0
+push constant 1
+add
+pop local 0
+goto conwayGame_WHILE_LOOP_START_77
+label conwayGame_WHILE_LOOP_END_78
+goto conwayGame_WHILE_LOOP_START_75
+label conwayGame_WHILE_LOOP_END_76
+push constant 0
+return

@@ -1,0 +1,311 @@
+class conwayGame {
+    field int size;
+    field Array arr_curr;
+    field Array arr_new;
+    field int rows;
+    field int cols;
+    field int n;
+    
+    constructor conwayGame new() {
+        var int i;
+
+        let size = 8;
+        let cols = 512 / size;  
+        let rows = 256 / size;
+        let n = rows * cols;
+        let arr_curr = Array.new(rows * cols);
+        let arr_new = Array.new(rows * cols);
+        
+        // initialize arrays
+        let i = 0;
+        while (i < n) {
+            let arr_curr[i] = 0;
+            let arr_new[i] = 0;
+            let i = i + 1;
+        }
+
+        return this;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    method void draw_cell(int x, int y) {
+      do Screen.setColor(true);
+      do Screen.drawRectangle(x, y, x + size - 1, y + size - 1);
+      return;
+   }
+   
+    method void draw_cursor(int x, int y) {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + size - 1, y + size - 1);
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x + 1, y + 1, x + size - 3, y + size - 3);
+        return;
+    }
+
+    method void erase(int x, int y) {
+      do Screen.setColor(false);
+      do Screen.drawRectangle(x, y, x + size - 1, y + size - 1);
+      return;
+    }
+
+    method void display() {
+        var int i, r, c;
+        let i = 0;
+        while (i < n) {
+            let r = i / cols;
+            let c = i - (r * cols); 
+
+            if (arr_curr[i] = 1) {
+                do draw_cell(c * size, r * size);
+            } else {
+                do erase(c * size, r * size);
+            }
+            
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+
+    method void initialize() {
+        var char key;
+        var int r, c, i;
+        let r = 16;
+        let c = 32;
+        do draw_cursor(c * size, r * size);
+        
+        while (true) {
+            let i = r * cols + c;
+            let key = Keyboard.keyPressed();
+
+            // move cursor right
+            if (key = 132) {
+                if (arr_curr[i] = 1) {
+                    do draw_cell(c * size, r * size);
+                } else {
+                    do erase(c * size, r * size);
+                }
+                
+                if (c < (cols - 1)) {
+                    let c = c + 1;
+                }
+                
+                do draw_cursor(c * size, r * size);
+                while (Keyboard.keyPressed() = 132) {}
+            }  
+
+            // move cursor left
+            if (key = 130) {
+                if (arr_curr[i] = 1) {
+                    do draw_cell(c * size, r * size);
+                } else {
+                    do erase(c * size, r * size);
+                }
+                
+                if (c > 0) {
+                    let c = c - 1;
+                }
+
+                do draw_cursor(c * size, r * size);
+                while (Keyboard.keyPressed() = 130) {}
+            }  
+
+           // move cursor up
+            if (key = 131) {
+                if (arr_curr[i] = 1) {
+                    do draw_cell(c * size, r * size);
+                } else {
+                    do erase(c * size, r * size);
+                }
+                
+                if (r > 0) {
+                    let r = r - 1;
+                }
+                
+                do draw_cursor(c * size, r * size);
+                while (Keyboard.keyPressed() = 131) {}
+            }  
+
+            // move cursor down
+            if (key = 133) {
+                if (arr_curr[i] = 1) {
+                    do draw_cell(c * size, r * size);
+                } else {
+                    do erase(c * size, r * size);
+                }
+                
+                if (r < (rows - 1)) {
+                    let r = r + 1;
+                }
+                
+                while (Keyboard.keyPressed() = 133) {}
+                do Sys.wait(200);
+            }  
+
+            // press spacebar to enter or erase cell
+            if (key = 32) {
+                if (arr_curr[i] = 0) {
+                    let arr_curr[i] = 1;
+                    do draw_cell(c * size, r * size);
+                } else {
+                    let arr_curr[i] = 0;
+                    do erase(c * size, r * size);
+                }
+                
+                while (Keyboard.keyPressed() = 32) {}
+            }  
+
+            // press enter to start game of life
+            if (key = 128) {
+                while (Keyboard.keyPressed() = 128) {}
+                return;
+            }
+        }
+
+        return;
+    }
+
+
+    method void update() {
+        var int r, c, count, curr, row_up, row_down, i, j;
+        
+        let r = 0;
+        while (r < rows) {
+            let row_up = (r - 1) * cols;
+            let row_down = (r + 1) * cols;
+            
+            let c = 0;
+            while (c < cols) {
+                let curr = r * cols + c;
+                
+                let count = 0;
+                
+                if (false) {
+                    if ((c > 0) & (arr_curr[curr - 1] = 1)) { let count = count + 1; }  // left adjacent
+                    if ((r > 0) & (c > 0) & (arr_curr[row_up + (c - 1)] = 1)) { let count = count + 1; }    // top left
+                    if ((r > 0) & (arr_curr[row_up + c] = 1)) { let count = count + 1; }    // top
+                    if ((r > 0) & (c < (cols - 1)) & (arr_curr[row_up + (c + 1)] = 1)) { let count = count + 1; }   // top right
+                    if ((c < (cols - 1)) & (arr_curr[curr + 1] = 1)) { let count = count + 1; }     // right adcacent
+                    if ((r < (rows - 1)) & (c < (cols - 1)) & (arr_curr[row_down + (c + 1)] = 1)) { let count = count + 1; }    // bottom right
+                    if ((r < (rows - 1)) & (arr_curr[row_down + c] = 1)) { let count = count + 1; } // bottom
+                    if ((r < (rows - 1)) & (c > 0) & (arr_curr[row_down + (c - 1)] = 1)) { let count = count + 1; } // bottom left
+                }
+
+                // left
+                if (c > 0) {
+                    if (arr_curr[curr - 1] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // top-left
+                if ((r > 0) & (c > 0)) {
+                    if (arr_curr[row_up + (c - 1)] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // top
+                if (r > 0) {
+                    if (arr_curr[row_up + c] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // top-right
+                if ((r > 0) & (c < (cols - 1))) {
+                    if (arr_curr[row_up + (c + 1)] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // right
+                if (c < (cols - 1)) {
+                    if (arr_curr[curr + 1] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // bottom-right
+                if ((r < (rows - 1)) & (c < (cols - 1))) {
+                    if (arr_curr[row_down + (c + 1)] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // bottom
+                if (r < (rows - 1)) {
+                    if (arr_curr[row_down + c] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // bottom-left
+                if ((r < (rows - 1)) & (c > 0)) {
+                    if (arr_curr[row_down + (c - 1)] = 1) {
+                        let count = count + 1;
+                    }
+                }
+
+                // if cell is alive
+                if (arr_curr[curr] = 1) {
+                    if ((count = 2) | (count = 3)) {
+                        let arr_new[curr] = 1;
+                    } else {
+                        let arr_new[curr] = 0;
+                    }
+                } 
+                // if cell is dead
+                else {
+                    if (count = 3) {
+                        let arr_new[curr] = 1;
+                    } else {
+                        let arr_new[curr] = 0;
+                    }
+                }
+                    
+                let c = c + 1;
+            }
+
+            let r = r + 1;
+        } 
+
+        return;  
+    }
+
+
+    method void run() {
+        var int i, r, c;
+        
+        do initialize();
+
+        while (true) {    
+            do update();
+
+            let i = 0;
+            while (i < n) {                
+                if (~(arr_curr[i] = arr_new[i])) {                    
+                    let r = i / cols;
+                    let c = i - (r * cols); 
+                    
+                    let arr_curr[i] = arr_new[i];
+
+                    if (arr_curr[i] = 1) {
+                        do draw_cell(c * size, r * size);
+                    } else {
+                        do erase(c * size, r * size);
+                    }
+                }
+                
+                let i = i + 1;
+            } 
+        }
+
+        return;
+    }
+}

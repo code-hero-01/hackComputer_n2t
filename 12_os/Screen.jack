@@ -1,0 +1,326 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/12/Screen.jack
+/**
+ * A library of functions for displaying graphics on the screen.
+ * The Hack physical screen consists of 512 rows (indexed 0..511, top to bottom)
+ * of 256 pixels each (indexed 0..255, left to right). The top left pixel on 
+ * the screen is indexed (0,0).
+ */
+class Screen {
+    static boolean color;
+    static int SCREEN;
+    static Array twoToThe, left_mask, right_mask;
+
+    /** Initializes the screen. */
+    function void init() {
+        var int i;
+        
+        let color = true;
+        let SCREEN = 16384;
+
+        let twoToThe = Array.new(16);
+        let twoToThe[0] = 1;
+        let i = 1;
+        while (i < 16) {
+            let twoToThe[i] = twoToThe[i-1] + twoToThe[i-1];
+            let i = i + 1;
+        }
+
+        let left_mask = Array.new(16);
+        let left_mask[0] = -1;
+        let i = 1;
+        while (i < 16) {
+            let left_mask[i] = left_mask[i - 1] - twoToThe[i - 1];
+            let i = i + 1;
+        } 
+        
+        let right_mask = Array.new(16);
+        let right_mask[0] = 1;
+        let i = 1;
+        while (i < 16) {
+            let right_mask[i] = right_mask[i - 1] + twoToThe[i];
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    /** Erases the entire screen. */
+    function void clearScreen() {
+        var int i;
+        let i = SCREEN;
+        while (~(i > 24575)) {
+            do Memory.poke(i, 0);
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    /** Sets the current color, to be used for all subsequent drawXXX commands.
+     *  Black is represented by true, white by false. */
+    function void setColor(boolean b) {
+        if (b = 0) {
+            let color = false;
+        } else {
+            let color = true;
+        }
+
+        return;
+    }
+
+    /** Draws the (x,y) pixel, using the current color. */
+    function void drawPixel(int x, int y) {
+        var int address, value, bit;
+        let address = SCREEN + (32 * y) + (x / 16);
+        let value = Memory.peek(address); 
+        let bit = x & 15; // x % 16
+
+        if (color = true) {
+            let value = value | twoToThe[bit];
+        } else {
+            let value = value & (~(twoToThe[bit]));
+        }
+
+        do Memory.poke(address, value);
+        return;
+    }
+
+    /** Draws a line from pixel (x1,y1) to pixel (x2,y2), using the current color. */
+    function void drawLine(int x1, int y1, int x2, int y2) {
+        if (y1 = y2) {
+            do Screen.drawHorizontalLine(x1, x2, y1);
+            return;
+        }
+        
+        if (x1 = x2) {
+            do Screen.drawVerticalLine(x1, y1, y2);
+            return;
+        }
+        
+        if (Math.abs(x2 - x1) > Math.abs(y2 - y1)) {
+            do Screen.drawBresenhamLine(x1, y1, x2, y2, false);
+        } else {
+            do Screen.drawBresenhamLine(y1, x1, y2, x2, true);
+        }
+
+        return;
+    }
+
+    function void drawBresenhamLine(int x1, int y1, int x2, int y2, boolean steep) {
+        var int dx, dy, x, y, D, i, dir, temp;
+        
+        if (x1 > x2) {
+            // swap start and end coordinates
+            let temp = x1;    
+            let x1 = x2;
+            let x2 = temp;
+
+            let temp = y1;    
+            let y1 = y2;
+            let y2 = temp;
+        }
+        let dx = x2 - x1;
+        let dy = y2 - y1;
+        if (dy < 0) {
+            let dir = -1;
+        } else {
+            let dir = 1;
+        }
+        let dy = Math.abs(dy);
+
+        if (~(dx = 0)) {
+            let y = y1;
+            let D = 2 * dy - dx;
+            let i = 0;
+            while (~(i > dx)) {
+                if (~steep) {
+                    do Screen.drawPixel(x1 + i, y);
+                } else {
+                    do Screen.drawPixel(y, x1 + i);
+                }
+                
+                if (~(D < 0)) {
+                    let y = y + dir;
+                    let D = D - (2 * dx);
+                }
+
+                let D = D + (2 * dy); 
+                let i = i + 1;
+            }
+        } else {
+            let y = y1;
+            let i = 0;
+            while (~(i > dy)) {
+                if (~steep) {
+                    do Screen.drawPixel(x1, y);
+                } else {
+                    do Screen.drawPixel(y, x1);
+                }
+
+                let y = y + dir;
+                let i = i + 1;
+            }
+        }
+
+        return;
+    }
+
+    function void drawHorizontalLine(int x1, int x2, int y) {
+        var int left_stub, right_stub, left_word, right_word, addr, mask, temp, val;
+
+        // ensure x1 is the smaller coordinate
+        if (x1 > x2) { let temp = x1; let x1 = x2; let x2 = temp; }
+
+        let left_stub = x1 & 15;
+        let right_stub = x2 & 15;
+
+        let left_word = SCREEN + (32 * y) + (x1 / 16);
+        let right_word = SCREEN + (32 * y) + (x2 / 16);
+
+        // Thin line (all in one word)
+        if (left_word = right_word) {
+            let mask = left_mask[left_stub] & right_mask[right_stub];
+            let val = Memory.peek(left_word);
+            if (color) { do Memory.poke(left_word, val | mask); }
+            else { do Memory.poke(left_word, val & (~mask)); }
+        } else {
+            if (color = true) {
+                // fill left stub
+                do Memory.poke(left_word, Memory.peek(left_word) | left_mask[left_stub]);
+                
+                // fill middle chunk
+                let addr = left_word + 1;
+                while (addr < right_word) {
+                    do Memory.poke(addr, -1);
+                    let addr = addr + 1;
+                }
+                
+                // fill right stub
+                do Memory.poke(right_word, Memory.peek(right_word) | right_mask[right_stub]);
+            } else {
+                do Memory.poke(left_word, Memory.peek(left_word) & (~left_mask[left_stub]));
+
+                let addr = left_word + 1;
+                while (addr < right_word) {
+                    do Memory.poke(addr, 0);
+                    let addr = addr + 1;
+                }
+
+                do Memory.poke(right_word, Memory.peek(right_word) & (~right_mask[right_stub]));
+            } 
+        }
+
+        return;
+    }
+
+    function void drawVerticalLine(int x, int y1, int y2) {
+        var int addr, value, bit, temp;
+        
+        // ensure x1 is the smaller coordinate
+        if (y1 > y2) { let temp = y1; let y1 = y2; let y2 = temp; }
+        
+        let addr = SCREEN + (32 * y1) + (x / 16);
+        let value = Memory.peek(addr); 
+        let bit = x & 15; // x % 16
+
+        if (color = true) {
+            let value = value | twoToThe[bit];
+        } else {
+            let value = value & (~(twoToThe[bit]));
+        }
+        
+        while (~(y1 > y2)) {
+            do Memory.poke(addr, value);
+            let addr = addr + 32;
+            let y1 = y1 + 1;
+        }
+        
+        return;
+    }
+
+    /** Draws a filled rectangle whose top left corner is (x1, y1)
+     *  and bottom right corner is (x2,y2), using the current color. */
+    function void drawRectangle_old(int x1, int y1, int x2, int y2) {
+        var int i, j;
+        let i = x1;
+        while (~(i > x2)) {
+            let j = y1;
+            while (~(j > y2)) {
+                do Screen.drawPixel(i, j);
+                let j = j + 1;
+            } 
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    function void drawRectangle(int x1, int y1, int x2, int y2) {
+        var int row, col, left_stub, right_stub, left_word, right_word, addr, val, mask;
+
+        let left_stub = x1 & 15;
+        let right_stub = x2 & 15;
+
+        let row = y1;
+        while (row < (y2 + 1)) {
+            let left_word = SCREEN + (32 * row) + (x1 / 16);
+            let right_word = SCREEN + (32 * row) + (x2 / 16);
+            
+            // Thin rectangle (all in one word)
+            if (left_word = right_word) {
+                let mask = left_mask[left_stub] & right_mask[right_stub];
+                let val = Memory.peek(left_word);
+                if (color) { do Memory.poke(left_word, val | mask); }
+                else { do Memory.poke(left_word, val & (~mask)); }
+            } else {
+                if (color = true) {
+                    // fill left stub
+                    do Memory.poke(left_word, Memory.peek(left_word) | left_mask[left_stub]);
+                    
+                    // fill middle chunk
+                    let addr = left_word + 1;
+                    while (addr < right_word) {
+                        do Memory.poke(addr, -1);
+                        let addr = addr + 1;
+                    }
+                    
+                    // fill right stub
+                    do Memory.poke(right_word, Memory.peek(right_word) | right_mask[right_stub]);
+                } else {
+                    do Memory.poke(left_word, Memory.peek(left_word) & (~left_mask[left_stub]));
+
+                    let addr = left_word + 1;
+                    while (addr < right_word) {
+                        do Memory.poke(addr, 0);
+                        let addr = addr + 1;
+                    }
+
+                    do Memory.poke(right_word, Memory.peek(right_word) & (~right_mask[right_stub]));
+                } 
+            }
+
+            let row = row + 1;
+        }
+
+        return;
+    }
+
+    /** Draws a filled circle of radius r<=181 around (x,y), using the current color. */
+    function void drawCircle(int x, int y, int r) {
+        var int dy, hyp, r_sq;
+        let r_sq = r * r;
+        let dy = -r;
+        if (r < 182) {  // prevents overflow
+            while (~(dy > r)) {
+                let hyp = Math.sqrt(r_sq - (dy*dy));
+                do Screen.drawLine(x - hyp, y + dy, x + hyp, y + dy);
+                let dy = dy + 1;
+            }
+        }
+
+        return;
+    }
+}

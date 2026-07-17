@@ -1,0 +1,137 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/12/Math.jack
+/**
+ *  A library of commonly used mathematical functions.
+ *  All functions runs in O(n), where n is the number of bits used
+ *  for representing a two's complement integer value (16 in the Hack computer). 
+ *  Note: Jack compilers implement multiplication and division
+ *  using calls to OS functions in this class.
+ */
+class Math {
+    static int n;             // Number of bits used for representing a two's complement integer
+    static Array powersOfTwo; // Stores 2^0, 2^1, 2^2,..., 2^(n-1)
+
+    // Initializes the Math library.
+    function void init() {
+        var int i;
+        let n = 16;
+        
+        let powersOfTwo = Array.new(16);
+        let powersOfTwo[0] = 1;
+        let i = 1;
+        while (i < 16) {
+            let powersOfTwo[i] = powersOfTwo[i-1] + powersOfTwo[i-1];
+            let i = i + 1;
+        }
+
+        return;
+    }
+
+    /** Returns the product of x and y. 
+     *  When a Jack compiler detects the multiplication operator '*'
+     *  in an expression, it handles it by invoking this method. 
+     *  Thus, in Jack, x * y and Math.multiply(x,y) return the same value. */
+    function int multiply(int x, int y) {
+        var int sum, shiftedX, i;
+        
+        let sum = 0;
+        let shiftedX = x; 
+        let i = 0;
+        
+        while (i < n) {  
+            // (y & powersOfTwo[i]) represents ith bit of y
+            if (~((y & powersOfTwo[i]) = 0)) { 
+                let sum = sum + shiftedX;
+            }
+            let shiftedX = shiftedX + shiftedX;    // left shift by multiplying by 2
+            let i = i + 1;
+        }
+
+        return sum;
+    }
+
+    /** Returns the integer part of x / y.
+     *  When a Jack compiler detects the division operator '/'
+     *  an an expression, it handles it by invoking this method.
+     *  Thus, x/y and Math.divide(x,y) return the same value. */
+    function int divide(int x, int y) {
+        var int result;
+    
+        if (y = 0) {
+            return 0;
+        }
+
+        let result = Math.divide_abs(Math.abs(x), Math.abs(y));
+        
+        if ((x < 0) & (y > 0)) {
+            return -result;
+        }
+        if ((x > 0) & (y < 0)) {
+            return -result;
+        } 
+        
+        return result;
+    }
+    
+    function int divide_abs(int x, int y) {
+        var int q, temp;
+
+        if ((y > x) | (y < 0)) { return 0; }
+        
+        let q = Math.divide_abs(x, y + y);
+        let temp = q*y;
+
+        if ((x - (temp + temp)) < y) {
+            return q + q;
+        } else {
+            return q + q + 1;
+        }
+    }
+
+    /** Returns the integer part of the square root of x. */
+    // Compute the integer part of y = sqrt(x). Strategy:
+    // Find an integer y such that y2 <= x <= (y+1)^2 (for 0 <= x < 2^n)
+    // By performing a binary search in the range 0 . . . 2 ^(n/2) - 1.
+    function int sqrt(int x) {
+        var int y, y_new, y_new_sq, i;
+        let y = 0;
+        let i = 7;  // y = n/2 - 1
+        while (~(i < 0)) {  
+            let y_new = y + powersOfTwo[i];  // (y + 2^i)
+            let y_new_sq = y_new * y_new;
+            if (~(y_new_sq > x) & ~(y_new_sq < 0)) {    // (y + 2 ^ i)^2 <= x
+                let y = y_new;
+            }
+            let i = i - 1;
+        }
+        return y;
+    }
+
+    /** Returns the greater value. */
+    function int max(int a, int b) {
+        if (a > b) {
+            return a;
+        } else {
+            return b;
+        }
+    }
+
+    /** Returns the smaller value. */
+    function int min(int a, int b) {
+        if (a < b) {
+            return a;
+        } else {
+            return b;
+        }
+    }
+
+    /** Returns the absolute value of x. */
+    function int abs(int x) {
+        if (x < 0) {
+            return -x;
+        }
+        return x;
+    }
+}
