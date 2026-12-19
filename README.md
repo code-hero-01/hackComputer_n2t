@@ -1,59 +1,35 @@
 # Hack Computer
 
-## Nand2Tetris – Building a Modern Computer from First Principles
-
-This repository contains my implementations for the Nand2Tetris course, where I built a complete computer system from the ground up, starting with elementary logic gates and ending with a compiler and operating system.
-
-The project covers the entire computing stack:
-
-- Digital logic
-- Computer architecture
-- Machine language
-- Virtual machines
-- Compiler design
-- Operating system implementation
+## Nand2Tetris – 16 bit Computer from First Principles
 
 ## Components Implemented
 
 ### Hardware (HDL)
-
 - Boolean logic gates
 - Multiplexers / Demultiplexers
 - Arithmetic Logic Unit (ALU)
 - Registers
-- RAM hierarchy
+- RAM 
 - Program Counter
 - CPU
 - Memory
 - Computer
 
 ### Software
-
 - Hack Assembler
 - Virtual Machine Translator
 - Jack Compiler
 
 ### Operating System
-
-Implemented core OS libraries including:
-
+Implemented core OS libraries:
 - Math
 - Memory
-- Screen
+- Screen: Used bresenham's line drawing algorithm to optimize drawing
 - Output
 - Keyboard
 - String
 - Array
 - Sys
 
-## Concepts Learned
-
-- Computer Architecture
-- Compiler Design
-- Parsing
-- Symbol Tables
-- Code Generation
-- Virtual Machines
-- Memory Management
-- CPU Design
-- Digital Logic
+### Programs
+- wrote Conway's game of life in hack, compiled, assembled and ran it
